@@ -214,3 +214,109 @@ h1 {
     transition: none !important;
   }
 }
+
+/* ---------- CV and portfolio page ---------- */
+
+.documents-page {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.page-header {
+  margin-bottom: 2.5rem;
+}
+
+.site-name {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+}
+
+.site-name a {
+  text-decoration: none;
+}
+
+.site-name a:hover {
+  text-decoration: underline;
+}
+
+.documents-page h1 {
+  font-size: 2rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.documents {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.document {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.document:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+.pdf-icon {
+  flex: none;
+  width: 2.5rem;
+  height: 3rem;
+}
+
+.pdf-icon .sheet {
+  fill: #fff;
+  stroke: var(--icon);
+  stroke-width: 2;
+}
+
+.pdf-icon .fold {
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 2;
+}
+
+.pdf-icon .label {
+  fill: #c0392b;
+}
+
+.pdf-icon text {
+  fill: #fff;
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.document-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.document-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.document:hover .document-title {
+  text-decoration: underline;
+}
+
+.document-meta {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
