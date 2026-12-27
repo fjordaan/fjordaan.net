@@ -1,0 +1,308 @@
+/* fjordaan.net/twitter — static Twitter archive. Loaded after style.css. */
+
+.twitter-page {
+  --tw-blue: #1a6fb0;
+  --tw-border: #e1e8ed;
+  --tw-muted: #5b7083;
+  max-width: 37.5rem;
+  margin: 0 auto;
+  padding: 0 0 4rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.twitter-page a {
+  color: var(--tw-blue);
+  text-decoration: none;
+}
+
+.twitter-page a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Profile header ---------- */
+
+.archive-header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 2rem 1rem 1.5rem;
+  border-bottom: 1px solid var(--tw-border);
+}
+
+.archive-avatar {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.archive-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.archive-header h1 .handle {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.handle {
+  color: var(--tw-muted);
+}
+
+.archive-bio {
+  margin: 0.5rem 0 0;
+}
+
+.archive-meta {
+  margin: 0.5rem 0 0;
+  color: var(--tw-muted);
+}
+
+/* ---------- Year navigation ---------- */
+
+.years {
+  border-bottom: 1px solid var(--tw-border);
+}
+
+.years ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  list-style: none;
+}
+
+.years a {
+  display: block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.years a:hover {
+  background: #eef3f7;
+  text-decoration: none;
+}
+
+.years a[aria-current="page"] {
+  background: var(--tw-blue);
+  color: #fff;
+}
+
+.years a[aria-current="page"] .count {
+  opacity: 1;
+}
+
+.count {
+  font-weight: 400;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+
+/* ---------- Feed ---------- */
+
+.month h2 {
+  margin: 0;
+  padding: 1.25rem 1rem 0.5rem;
+  font-size: 1.0625rem;
+  border-bottom: 1px solid var(--tw-border);
+}
+
+.month h2 .count {
+  color: var(--tw-muted);
+  margin-left: 0.25rem;
+  opacity: 1;
+}
+
+.tweet {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--tw-border);
+}
+
+.context {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.25rem;
+  color: var(--tw-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.context svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.avatar {
+  grid-column: 1;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #657786;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.tweet-main {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.tweet-header {
+  display: flex;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.tweet-header .author {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+.timestamp {
+  flex: none;
+  padding: 0.2rem 0;
+}
+
+@media (max-width: 30em) {
+  .clock {
+    display: none;
+  }
+}
+
+.tweet-header .name {
+  font-weight: 700;
+}
+
+.timestamp {
+  color: var(--tw-muted) !important;
+}
+
+.timestamp::before {
+  content: "· ";
+}
+
+.reply-to {
+  margin: 0.1rem 0 0;
+  color: var(--tw-muted);
+}
+
+.tweet-text {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Links inside text need more than colour to stand out */
+.tweet-text a,
+.archive-meta a {
+  text-decoration: underline;
+  text-decoration-color: rgb(26 111 176 / 0.4);
+  text-underline-offset: 0.15em;
+}
+
+.tweet-text a:hover,
+.archive-meta a:hover {
+  text-decoration-color: currentColor;
+}
+
+.hashtag {
+  color: var(--tw-blue);
+}
+
+/* ---------- Media ---------- */
+
+.media {
+  margin-top: 0.75rem;
+  border: 1px solid var(--tw-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.media img,
+.media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32rem;
+  object-fit: cover;
+  background: #f5f8fa;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.media-grid img,
+.media-grid video {
+  aspect-ratio: 16 / 10;
+  height: auto;
+}
+
+/* Three images: the first fills the left column, two stack on the right */
+.media-grid > :first-child:nth-last-child(3) {
+  grid-row: span 2;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* ---------- Static counts ---------- */
+
+.stats {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tw-muted);
+  font-size: 0.8125rem;
+}
+
+.stats li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stats svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+/* ---------- Older / newer ---------- */
+
+.pager {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  font-weight: 700;
+}
